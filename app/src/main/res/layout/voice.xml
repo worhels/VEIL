@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:id="@+id/back" android:layout_width="match_parent" android:layout_height="52dp"
+            android:gravity="center_vertical" android:text="←    V E I L    /    АУДІО" android:textSize="17sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Голосовий запис" android:textSize="30sp" android:fontFamily="serif"/>
+        <ua.veil.Wave android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="00:00" android:textSize="40sp" android:gravity="center" android:fontFamily="serif"/>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="WAV   /   16 кГц   /   моно   /   до 2 хвилин" android:gravity="center"
+            android:textColor="@color/muted" android:paddingVertical="18dp"/>
+        <Button android:id="@+id/record" android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="10dp" android:textAllCaps="false" android:enabled="true"
+            android:background="@drawable/wine" android:text="Записати"/>
+        <Button android:id="@+id/play" android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="10dp" android:textAllCaps="false" android:enabled="false"
+            android:background="@drawable/panel" android:text="Прослухати"/>
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="10dp" android:textAllCaps="false" android:enabled="false"
+            android:background="@drawable/panel" android:text="Зберегти й додати текст"/>
+    </LinearLayout>
+</ScrollView>

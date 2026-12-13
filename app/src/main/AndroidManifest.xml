@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <application android:theme="@style/Veil" android:allowBackup="false" android:label="VEIL">
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".VoiceActivity" android:exported="false"/>
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".KeysActivity" android:exported="false"/>
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".AnalysisActivity" android:exported="false"/>
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".BridgeActivity" android:exported="false"/>
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".MessageActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

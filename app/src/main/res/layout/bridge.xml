@@ -1,0 +1,25 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="22dp" android:orientation="vertical">
+        <TextView android:id="@+id/back" android:layout_width="match_parent" android:layout_height="52dp"
+            android:gravity="center_vertical" android:text="←    V E I L    /    BRIDGE" android:fontFamily="serif" android:textSize="18sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Передавання" android:textSize="32sp" android:fontFamily="serif"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Відскануйте QR-код камерою іншого пристрою в тій самій мережі. HTTP без шифрування — лише для довіреної мережі."
+            android:textColor="@color/muted" android:textSize="15sp" android:paddingVertical="12dp"/>
+        <ImageView android:id="@+id/qr" android:layout_width="230dp" android:layout_height="230dp"
+            android:layout_gravity="center_horizontal" android:contentDescription="QR-код сеансу"/>
+        <TextView android:id="@+id/address" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:textColor="@color/rose" android:paddingVertical="12dp"/>
+        <Button android:id="@+id/send" android:layout_width="match_parent" android:layout_height="58dp"
+            android:enabled="false" android:textAllCaps="false" android:text="Вибрати файл для передачі" android:background="@drawable/wine"/>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="14dp" android:accessibilityLiveRegion="polite" android:textSize="16sp"/>
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="58dp"
+            android:visibility="gone" android:textAllCaps="false" android:background="@drawable/panel"/>
+        <Button android:id="@+id/stop" android:layout_width="match_parent" android:layout_height="54dp"
+            android:textAllCaps="false" android:text="Завершити сеанс" android:background="?android:attr/selectableItemBackground"/>
+    </LinearLayout>
+</ScrollView>

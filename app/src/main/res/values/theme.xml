@@ -1,0 +1,15 @@
+<resources>
+    <color name="black">#100F10</color>
+    <color name="bone">#F3EBDC</color>
+    <color name="muted">#BDAFAC</color>
+    <color name="rose">#DE899B</color>
+    <color name="wine">#803649</color>
+    <color name="panel">#211D1E</color>
+    <color name="line">#493B3E</color>
+    <style name="Veil" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:textColor">@color/bone</item>
+        <item name="android:colorAccent">@color/rose</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

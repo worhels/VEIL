@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="22dp">
+        <TextView android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="52dp"
+            android:gravity="center_vertical" android:text="←    V E I L" android:textSize="19sp" android:fontFamily="serif"/>
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="32sp" android:fontFamily="serif" android:layout_marginVertical="18dp"/>
+        <TextView android:id="@+id/info" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/rose" android:textSize="15sp" android:text="Читання файлу…"/>
+        <EditText android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Ваше повідомлення" android:inputType="textMultiLine|textNoSuggestions"
+            android:minLines="5" android:gravity="top" android:saveEnabled="false" android:maxLength="16384"
+            android:padding="18dp" android:background="@drawable/panel" android:layout_marginTop="22dp"/>
+        <Button android:id="@+id/mode" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:textAllCaps="false" android:background="@drawable/panel"/>
+        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Пароль" android:inputType="textPassword" android:saveEnabled="false"
+            android:padding="18dp" android:background="@drawable/panel" android:layout_marginTop="16dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:id="@+id/method" android:textColor="@color/muted" android:paddingVertical="14dp"/>
+        <Button android:id="@+id/compare" android:layout_width="match_parent" android:layout_height="56dp"
+            android:visibility="gone" android:text="Порівняти з оригіналом" android:layout_marginBottom="10dp"
+            android:background="@drawable/panel" android:textAllCaps="false"/>
+        <Button android:id="@+id/transfer" android:layout_width="match_parent" android:layout_height="56dp"
+            android:visibility="gone" android:text="Передати через Bridge" android:layout_marginBottom="10dp"
+            android:background="@drawable/panel" android:textAllCaps="false"/>
+        <Button android:id="@+id/action" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="58dp" android:background="@drawable/wine" android:textAllCaps="false" android:textSize="17sp"/>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" android:paddingVertical="18dp" android:textSize="16sp"/>
+    </LinearLayout>
+</ScrollView>

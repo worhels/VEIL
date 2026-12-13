@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEIL · Передавання</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100f10;color:#f3ebdc;font:16px/1.5 system-ui}
+main{max-width:520px;margin:auto;padding:40px 22px}header{font:23px Georgia;letter-spacing:.36em}
+small{color:#de899b;letter-spacing:.16em;display:block;margin-top:52px}
+h1{font:38px Georgia;margin:12px 0}p{color:#bdafac}section{margin:22px 0;padding:20px;background:#211d1e;border:1px solid #493b3e;border-radius:18px}
+h2{font:25px Georgia;margin:0 0 15px}button{width:100%;background:#803649;border:none;border-radius:13px;color:inherit;padding:15px;font:inherit}button:disabled{opacity:.55}
+#status{color:#de899b}progress{width:100%;accent-color:#de899b}
+</style>
+<main><header>VEIL</header><small>BRIDGE  /  WI-FI</small>
+<h1>Передавання</h1><p>Залиште VEIL відкритим на Android. Передавайте файли лише в довіреній мережі.</p>
+<section><h2>З Android</h2><button id="get" disabled>Очікування файлу…</button></section>
+<section><h2>На Android</h2><p>PNG або WAV до 16 МіБ. Виберіть оригінал у «Файлах».</p>
+<input hidden id="file" type="file" accept=".png,.wav"><button id="send" disabled>Вибрати файл</button></section>
+<progress hidden id="bar"></progress><div role="status" id="status"></div></main>
+<script>
+const el=id=>document.getElementById(id), key=location.hash.slice(1);
+const headers={Authorization:'Bearer '+key};
+let busy=false;
+async function refresh(){
+ if(busy)return;
+ try{
+  const r=await fetch('/state',{headers,cache:'no-store'});
+  if(!r.ok)throw Error();
+  const ext=await r.text();
+  if(busy)return;
+  el('get').disabled=!ext;
+  el('get').textContent=ext?'Завантажити '+ext.toUpperCase():'Очікування файлу…';
+  el('send').disabled=false;
+ }catch{
+  el('status').textContent='З’єднання втрачено. Відскануйте актуальний QR-код.';
+  el('get').disabled=el('send').disabled=true;
+ }
+}
+el('send').onclick=()=>el('file').click();
+el('file').onchange=e=>{
+ const file=e.target.files[0]; e.target.value='';
+ if(!file)return;
+ if(file.size>16777216||!file.size){el('status').textContent='Виберіть файл до 16 МіБ.';return}
+ transfer(file);
+};
+el('get').onclick=()=>transfer(null);
+function transfer(file){
+ busy=true;el('get').disabled=el('send').disabled=true;
+ const x=new XMLHttpRequest(), bar=el('bar');
+ x.open(file?'POST':'GET',file?'/upload':'/download');
+ x.setRequestHeader('Authorization',headers.Authorization);
+ x.responseType='blob';x.timeout=60000;
+ bar.hidden=false;bar.value=0;
+ (file?x.upload:x).onprogress=e=>{if(e.total)bar.value=e.loaded/e.total};
+ el('status').textContent='Передавання…';
+ x.onloadend=()=>{
+  busy=false;bar.hidden=true;
+  if(x.status!==200)el('status').textContent=x.status===409?'Спочатку збережіть попередній файл на Android.':'Помилка. Перевірте формат і з’єднання.';
+  else if(file)el('status').textContent='Отримано. Збережіть файл у VEIL на Android.';
+  else{
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(x.response);
+   link.download=x.getResponseHeader('Content-Type')==='image/png'?'VEIL.png':'VEIL.wav';
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+   el('status').textContent='Файл передано браузеру.';
+  }
+  refresh();
+ };x.send(file);
+}
+refresh();setInterval(refresh,3500);
+</script></html>

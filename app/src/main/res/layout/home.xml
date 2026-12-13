@@ -1,0 +1,59 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"  android:id="@+id/root">
+<ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:gravity="center_vertical" android:paddingStart="21dp" android:paddingEnd="8dp">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="VEIL" android:textSize="22sp"  android:fontFamily="serif" android:layout_weight="1" android:letterSpacing="0.42"/>
+<ImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/settings" android:background="?android:attr/selectableItemBackgroundBorderless" android:src="@drawable/gear" android:contentDescription="Налаштування"/>
+</LinearLayout>
+<ua.veil.Wave android:layout_width="match_parent" android:layout_height="260dp" android:id="@+id/wave"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Сховано на виду" android:textSize="33sp"  android:fontFamily="serif" android:paddingHorizontal="18dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Захист повідомлень у фото й аудіо" android:textSize="15sp"  android:textColor="@color/muted" android:paddingHorizontal="19dp" android:paddingBottom="19dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:paddingHorizontal="9dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/hide" android:orientation="vertical" android:background="@drawable/wine" android:padding="14dp" android:layout_marginHorizontal="4dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" >
+<ImageView android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/hide"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="↗" android:textSize="22sp"  android:gravity="end"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Сховати" android:textSize="23sp"  android:fontFamily="serif" android:paddingTop="7dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Додати текст" android:textSize="13sp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/show" android:orientation="vertical" android:background="@drawable/panel" android:padding="14dp" android:layout_marginHorizontal="4dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" >
+<ImageView android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/show"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="↗" android:textSize="22sp"  android:gravity="end"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Відкрити" android:textSize="23sp"  android:fontFamily="serif" android:paddingTop="7dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Зчитати текст" android:textSize="13sp"  android:textColor="@color/muted"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="19dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ІНСТРУМЕНТИ" android:textSize="11sp"  android:textColor="@color/muted" android:letterSpacing="0.19" android:paddingVertical="8dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:id="@+id/bridge" android:gravity="center_vertical" android:minHeight="56dp" android:background="?android:attr/selectableItemBackground">
+<ImageView android:layout_width="29dp" android:layout_height="29dp" android:src="@drawable/bridge"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Передавання" android:textSize="17sp"  android:layout_weight="1" android:paddingStart="16dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="→" android:textSize="22sp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:id="@+id/audio" android:gravity="center_vertical" android:minHeight="56dp" android:background="?android:attr/selectableItemBackground">
+<ImageView android:layout_width="29dp" android:layout_height="29dp" android:src="@drawable/audio"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Аналіз медіа" android:textSize="17sp"  android:layout_weight="1" android:paddingStart="16dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="→" android:textSize="22sp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:id="@+id/key" android:gravity="center_vertical" android:minHeight="56dp" android:background="?android:attr/selectableItemBackground">
+<ImageView android:layout_width="29dp" android:layout_height="29dp" android:src="@drawable/key"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Сховище ключів" android:textSize="17sp"  android:layout_weight="1" android:paddingStart="16dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="→" android:textSize="22sp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line"/>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" >
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Головна" android:textSize="12sp"  android:id="@+id/nav_home" android:layout_weight="1" android:drawableTop="@drawable/home" android:drawablePadding="4dp" android:gravity="center" android:paddingVertical="9dp" android:background="?android:attr/selectableItemBackground" android:drawableTint="@color/rose" android:textColor="@color/rose"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Сховати" android:textSize="12sp"  android:id="@+id/nav_hide" android:layout_weight="1" android:drawableTop="@drawable/hide" android:drawablePadding="4dp" android:gravity="center" android:paddingVertical="9dp" android:background="?android:attr/selectableItemBackground" android:drawableTint="@color/muted" android:textColor="@color/muted"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Відкрити" android:textSize="12sp"  android:id="@+id/nav_show" android:layout_weight="1" android:drawableTop="@drawable/show" android:drawablePadding="4dp" android:gravity="center" android:paddingVertical="9dp" android:background="?android:attr/selectableItemBackground" android:drawableTint="@color/muted" android:textColor="@color/muted"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Ключі" android:textSize="12sp"  android:id="@+id/nav_key" android:layout_weight="1" android:drawableTop="@drawable/key" android:drawablePadding="4dp" android:gravity="center" android:paddingVertical="9dp" android:background="?android:attr/selectableItemBackground" android:drawableTint="@color/muted" android:textColor="@color/muted"/>
+</LinearLayout>
+</LinearLayout>
